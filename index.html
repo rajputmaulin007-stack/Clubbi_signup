@@ -1,0 +1,2849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clubbi — Sign Up</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f7;color:#14141a}
+
+  select{-webkit-appearance:none;-moz-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888888' stroke-width='1.4' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;cursor:pointer}
+
+  .nav{height:56px;background:#fff;border-bottom:1px solid #e5e5e8;display:flex;align-items:center;padding:0 40px}
+  .nav-logo{font-size:18px;font-weight:700;color:#333;letter-spacing:-0.45px}
+
+  .screen{display:none}
+  .screen.active{display:flex}
+
+  .shell{min-height:calc(100vh - 56px);width:100%;display:flex;align-items:center;justify-content:center;padding:40px 16px}
+
+  .card{background:#fff;border:1px solid #e0e0e5;border-radius:16px;width:100%;max-width:480px;padding:41px}
+
+  .card h1{font-size:20px;font-weight:700;color:#14141a;margin-bottom:24px}
+
+  .question{margin-bottom:24px}
+  .question .q-title{font-size:16px;font-weight:600;color:#14141a;margin-bottom:8px}
+  .question .q-sub{font-size:13px;color:#73737a;line-height:1.625}
+
+  .org-options{display:flex;flex-direction:column;gap:12px;margin-bottom:24px}
+  .org-option{display:flex;align-items:center;justify-content:space-between;width:100%;background:#fff;border:1px solid #e0e0e5;border-radius:10px;padding:12px 16px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+  .org-option:hover{border-color:#c8c8d0}
+  .org-option.selected{border-color:#14141a;background:#fafafa}
+  .org-option .org-text{display:flex;flex-direction:column;gap:3px}
+  .org-option .title{font-size:13px;font-weight:500;color:#14141a;line-height:1.4}
+  .org-option .desc{font-size:11px;font-weight:500;color:#73737a;line-height:1.4}
+  .org-option .check{width:16px;height:16px;border-radius:50%;border:1.5px solid #d0d0d5;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .org-option.selected .check{border-color:#14141a;background:#14141a}
+  .org-option.selected .check::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+
+  .btn-continue{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px;border:none;border-radius:10px;font-size:13px;font-weight:600;cursor:not-allowed;background:#e0e0e5;color:#a0a0a8;transition:background .15s,color .15s}
+  .btn-continue.enabled{cursor:pointer;background:#14141a;color:#fff}
+  .btn-continue svg{width:14px;height:14px}
+
+  .signin-row{text-align:center;font-size:12px;color:#73737a;margin-top:24px}
+  .signin-row a{color:#14141a;font-weight:500;font-size:13px;text-decoration:underline;margin-left:4px}
+
+  /* Screen 2 — Create account */
+  .topbar-row{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+  .back-btn{display:flex;align-items:center;gap:6px;background:none;border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:500;color:#73737a}
+  .back-btn svg{width:13px;height:13px}
+  .org-tag-wrap{flex:1;display:flex;justify-content:flex-end}
+  .org-tag{background:#f0f0f3;color:#595961;font-size:11px;font-weight:500;padding:4px 10px;border-radius:9999px}
+
+  .form-heading{margin-bottom:24px}
+  .form-heading h2{font-size:22px;font-weight:700;color:#14141a;margin-bottom:8px}
+  .form-heading p{font-size:13px;color:#73737a;line-height:1.625}
+
+  .form-fields{display:flex;flex-direction:column;gap:16px;margin-bottom:24px;width:100%}
+  .field-row{display:flex;gap:16px}
+  .field{display:flex;flex-direction:column;gap:4px;flex:1}
+  .field label{font-size:12px;font-weight:500;color:#595961}
+  .field input{height:40px;border:1px solid #e0e0e5;border-radius:10px;padding:0 13px;font-size:13px;color:#14141a;outline:none;font-family:inherit;width:100%}
+  .field input::placeholder{color:#b2b2b8}
+  .field input:focus{border-color:#a0a0a8}
+  .field-password{position:relative}
+  .field-password .toggle-eye{position:absolute;right:13px;top:34px;width:14px;height:14px;cursor:pointer;background:none;border:none;padding:0;color:#b2b2b8}
+  .field-password .toggle-eye svg{width:14px;height:14px}
+
+  .btn-primary{display:flex;align-items:center;justify-content:center;width:100%;padding:12px;border:none;border-radius:10px;font-size:14px;font-weight:500;color:#fff;background:#333;cursor:pointer}
+
+  /* Screen 3 — Account ready */
+  .success-card{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .success-icon{background:#d9d9d9;border-radius:9999px;width:95px;height:95px;margin-bottom:24px}
+  .success-card h2{font-size:22px;font-weight:700;color:#14141a;margin-bottom:8px}
+  .success-card p{font-size:13px;color:#73737a;line-height:1.4;max-width:360px;margin:0 auto 24px}
+  .btn-dark{display:inline-flex;align-items:center;justify-content:center;padding:12px 24px;border:none;border-radius:10px;font-size:14px;font-weight:500;color:#fff;background:#14141a;cursor:pointer}
+
+  /* Wizard screens (Set up league) */
+  .wizard{width:100%;min-height:calc(100vh - 56px)}
+  .wizard-left{flex:1;background:#e8e8e8;position:relative;overflow:hidden}
+  .wizard-left::after{content:'';position:absolute;inset:0;background:rgba(180,180,180,.4)}
+  .mock-sidebar{width:220px;background:rgba(255,255,255,.85);padding:24px 16px;height:100%}
+  .mock-logo{font-size:16px;font-weight:700;color:#1a1a1a;margin-bottom:28px;padding:0 8px}
+  .mock-nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;font-size:13px;color:#666;margin-bottom:4px}
+  .mock-nav-item.active{background:#e8eaf6;color:#1a1a1a;font-weight:600}
+  .mock-dot{width:14px;height:14px;border-radius:3px;background:#ccc;flex-shrink:0}
+  .mock-body{position:absolute;top:0;left:220px;right:0;bottom:0;padding:24px}
+  .mock-topbar{height:40px;background:rgba(255,255,255,.7);border-radius:8px;margin-bottom:16px}
+  .mock-block{background:rgba(255,255,255,.5);border-radius:10px}
+  .mock-blocks-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;height:120px;margin-bottom:16px}
+  .mock-blocks-big{background:rgba(255,255,255,.5);border-radius:10px;height:160px}
+
+  .wizard-panel{width:540px;background:#fff;padding:40px;display:flex;flex-direction:column;gap:32px;max-height:calc(100vh - 56px);overflow-y:auto}
+  .wizard-panel-inner{display:flex;flex-direction:column;gap:16px;flex:1}
+
+  .wizard-title h2{font-size:22px;font-weight:700;color:#14141a;margin-bottom:12px}
+  .progress-label{font-size:11px;color:#828282;margin-bottom:8px}
+  .progress-track{background:#f6f6f6;height:8px;border-radius:9999px;overflow:hidden;width:100%}
+  .progress-fill2{background:#333;height:8px;border-radius:9999px}
+
+  .step-heading{margin-bottom:0}
+  .step-heading .step-title{font-size:16px;font-weight:700;color:#14141a;margin-bottom:8px}
+  .step-heading .step-sub{font-size:13px;color:#73737a;line-height:1.625}
+
+  .step-form{display:flex;flex-direction:column;gap:16px}
+  .step-form .field label{font-size:12px;font-weight:500;color:#595961}
+  .step-form .field input,.step-form .field select{height:40px;border:1px solid #e0e0e5;border-radius:10px;padding:0 13px;font-size:13px;color:#14141a;outline:none;font-family:inherit;width:100%}
+  .step-form .field select{padding-right:30px}
+  .step-form .field input::placeholder{color:#b2b2b8}
+  .field-hint{font-size:12px;color:#b2b2b8;margin-top:4px}
+
+  .radio-inline-row{display:flex;gap:8px}
+  .radio-pill2{display:flex;align-items:center;gap:8px;padding:8px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;color:#14141a}
+  .radio-pill2 .rdot{width:14px;height:14px;border-radius:50%;border:1.5px solid #d0d0d5;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .radio-pill2.selected .rdot{border-color:#14141a;background:#14141a}
+  .radio-pill2.selected .rdot::after{content:'';width:5px;height:5px;border-radius:50%;background:#fff}
+
+  .toggle-row2{display:flex;align-items:center;gap:12px;cursor:pointer}
+  .toggle-row2 .trow-text{flex:1}
+  .toggle-row2 .trow-title{font-size:13px;font-weight:500;color:#14141a;margin-bottom:4px}
+  .toggle-row2 .trow-sub{font-size:11px;color:#8c8c94;line-height:1.4}
+  .toggle2{width:34px;height:20px;border-radius:9999px;background:#d1d1d6;flex-shrink:0;position:relative;transition:background .15s}
+  .toggle2 .knob{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:9999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1);transition:left .15s}
+  .toggle2.on{background:#333}
+  .toggle2.on .knob{left:16px}
+
+  .conf-box{background:#fafafa;border:1px solid #e0e0e5;border-radius:10px;padding:13px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+  .conf-name-row{display:flex;gap:8px;align-items:center}
+  .conf-name-row input{flex:1;height:36px;border:1px solid #e0e0e5;border-radius:10px;padding:0 13px;font-size:13px;font-weight:500;color:#14141a;outline:none;font-family:inherit}
+  .conf-remove{background:none;border:none;cursor:pointer;color:#b2b2b8;font-size:14px;padding:4px}
+  .division-list{border-left:2px solid #e0e0e5;padding-left:14px;display:flex;flex-direction:column;gap:6px}
+  .division-row{display:flex;gap:8px;align-items:center}
+  .division-row input{flex:1;height:32px;border:1px solid #e0e0e5;border-radius:8px;padding:0 13px;font-size:12px;color:#14141a;outline:none;font-family:inherit}
+  .add-division-btn{background:none;border:none;color:#73737a;font-size:11px;font-weight:500;cursor:pointer;padding:2px 0;text-align:left}
+  .add-conference-btn{background:#fff;border:1px solid #dedede;border-radius:10px;padding:9px 17px;font-size:14px;font-weight:500;color:#212121;cursor:pointer;align-self:flex-start}
+
+  .tier-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+  .tier-row select{flex:1.4;height:40px;border:1px solid #e0e0e5;border-radius:10px;padding:0 13px;font-size:13px;color:#14141a;outline:none;font-family:inherit}
+  .tier-row input{flex:1;height:40px;border:1px solid #e0e0e5;border-radius:10px;padding:0 13px;font-size:13px;color:#14141a;outline:none;font-family:inherit}
+  .tier-row .tier-remove{background:none;border:none;color:#b2b2b8;cursor:pointer;font-size:15px;padding:4px;flex-shrink:0}
+
+  .team-table{border:1px solid #e0e0e5;border-radius:10px;overflow:hidden}
+  .team-table-head{background:#fafafa;border-bottom:1px solid #e0e0e5;display:flex;align-items:center;padding:5px 12px;gap:8px;font-size:11px;font-weight:500;color:#9e9e9e}
+  .team-table-head span:first-child{flex:1}
+  .team-table-head span:nth-child(2),.team-table-head span:nth-child(3){width:110px}
+  .team-table-head span:last-child{width:22px}
+  .team-row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid #e0e0e5}
+  .team-row:last-child{border-bottom:none}
+  .team-row input{flex:1;border:1px solid transparent;border-radius:4px;padding:5px;font-size:12px;color:#14141a;outline:none;font-family:inherit;background:transparent}
+  .team-row input:hover,.team-row input:focus{border-color:#e0e0e5;background:#fff}
+  .team-row select{width:110px;flex-shrink:0;border:1px solid transparent;border-radius:4px;padding:5px 20px 5px 5px;font-size:12px;color:#9e9e9e;background-color:transparent;background-position:right 6px center;outline:none;font-family:inherit}
+  .team-row select:hover{border-color:#e0e0e5;background-color:#fff}
+  .team-row .team-remove{background:none;border:none;color:#b2b2b8;cursor:pointer;font-size:13px;padding:0 4px;flex-shrink:0}
+
+  .add-team-box{background:#fafafa;border:1px solid #e0e0e5;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;margin-top:8px}
+  .add-team-box input{height:36px;border:1px solid #e0e0e5;border-radius:10px;padding:0 13px;font-size:13px;outline:none;font-family:inherit;width:100%;background:#fff}
+  .add-team-row2{display:flex;gap:8px}
+  .add-team-row2 select{flex:1;height:36px;border:1px solid #e0e0e5;border-radius:10px;padding:0 28px 0 13px;font-size:13px;outline:none;font-family:inherit;color:#9e9e9e;background-color:#fff;background-position:right 10px center}
+  .add-team-btn{background:#14141a;color:#fff;border:none;border-radius:10px;padding:0 16px;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap}
+
+  .invite-row{background:#fff;border:1px solid #e0e0e5;border-radius:10px;padding:13px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .invite-row input{flex:1;border:none;font-size:13px;color:#545454;outline:none;font-family:inherit}
+  .invite-row input::placeholder{color:#b2b2b8}
+  .invite-remove{background:none;border:none;color:#b2b2b8;cursor:pointer;font-size:14px}
+  .add-invite-btn{background:#fff;border:1px solid #dedede;border-radius:10px;padding:13px 17px;font-size:14px;font-weight:500;color:#212121;cursor:pointer;align-self:flex-start}
+
+  .wizard-footer{display:flex;gap:16px}
+  .btn-outline-dark{flex:1;height:48.5px;border:1px solid #333;border-radius:10px;background:#fff;font-size:15px;font-weight:600;color:#212121;cursor:pointer}
+  .btn-dark-full{flex:1;height:48.5px;border:none;border-radius:10px;background:#333;color:#fff;font-size:14px;font-weight:500;cursor:pointer}
+
+  /* Step 4-6 extras */
+  .sub-fields{display:flex;flex-direction:column;gap:12px;padding-left:2px}
+  .field-row2{display:flex;gap:12px}
+  .field-row2 .field{flex:1}
+  .sub-fields .field label{font-size:13px;font-weight:500;color:#14141a;margin-bottom:6px;display:block}
+
+  .stat-category{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+  .stat-cat-label{font-size:11px;font-weight:600;color:#595961;letter-spacing:.275px;text-transform:uppercase}
+  .pill-group{display:flex;flex-wrap:wrap;gap:8px}
+  .pill-multi{background:#fff;border:1px solid #e0e0e5;border-radius:8px;padding:5px 9px;font-size:12px;font-weight:500;color:#595961;cursor:pointer}
+  .pill-multi.on{background:#14141a;border-color:#14141a;color:#fff}
+
+  .radio-choice-row{display:flex;flex-wrap:wrap;gap:4px}
+  .radio-choice{display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;color:#14141a}
+  .radio-choice .rdot{width:14px;height:14px;border-radius:50%;border:1.5px solid #d0d0d5;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .radio-choice.selected .rdot{border-color:#14141a;background:#14141a}
+  .radio-choice.selected .rdot::after{content:'';width:5px;height:5px;border-radius:50%;background:#fff}
+
+  .choice-row{display:flex;gap:12px}
+  .choice-btn{flex:1;border:1px solid #dedede;border-radius:10px;padding:0 17px;height:40px;display:flex;align-items:center;gap:12px;cursor:pointer;font-size:12px;color:#212121;background:#fff}
+  .choice-btn.selected{background:#ededed}
+  .choice-radio{width:20px;height:20px;border-radius:50%;border:1px solid #b3b3b3;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .choice-btn.selected .choice-radio::after{content:'';width:10px;height:10px;border-radius:50%;background:#14141a}
+
+  .staff-table{border:1px solid #e6e6e6;border-radius:10px;overflow:hidden}
+  .staff-table-head{background:#fff;border-bottom:1px solid #e6e6e6;display:flex;align-items:center;padding:5px 12px;gap:8px;font-size:11px;font-weight:500;color:#9e9e9e}
+  .staff-table-head span{flex:1}
+  .staff-table-head span:last-child{flex:0 0 20px}
+  .staff-row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #e6e6e6}
+  .staff-row:last-child{border-bottom:none}
+  .staff-row input,.staff-row select{flex:1;min-width:0;border:1px solid transparent;border-radius:4px;padding:4px 20px 4px 4px;font-size:13px;color:#212121;outline:none;font-family:inherit;background:transparent;background-position:right 4px center}
+  .staff-row input{padding:4px}
+  .staff-row input:hover,.staff-row input:focus,.staff-row select:hover{border-color:#e0e0e5;background-color:#fff}
+  .staff-row .staff-remove{background:none;border:none;color:#b2b2b8;cursor:pointer;font-size:13px;flex:0 0 20px;text-align:center}
+  .add-staff-btn{background:#fff;border:1px solid #dedede;border-radius:10px;padding:13px 17px;font-size:14px;font-weight:500;color:#212121;cursor:pointer;align-self:flex-start}
+
+  /* Club flow extras */
+  .grey-box{background:#ebebeb;border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:16px}
+
+  .checkbox-grid{display:flex;flex-wrap:wrap;gap:12px}
+  .checkbox-pill{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;font-weight:500;color:#73737a;min-width:130px}
+  .checkbox-pill .cbox{width:18px;height:18px;border-radius:5px;border:1px solid #b3b3b3;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .checkbox-pill.checked{color:#333}
+  .checkbox-pill.checked .cbox{background:#333;border-color:#333}
+  .checkbox-pill.checked .cbox::after{content:'';width:5px;height:9px;border-right:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(45deg) translate(-1px,-1px)}
+
+  .choice-btn.wide{flex:none;width:auto}
+  .choice-col{flex-direction:column}
+  .choice-col .choice-btn{flex:none;width:100%}
+
+  /* Team flow extras */
+  .radio-pill-group{display:flex;flex-wrap:wrap;gap:8px}
+  .radio-pill3{display:flex;align-items:center;gap:8px;padding:8px;border-radius:4px;cursor:pointer;font-size:13px;font-weight:500;color:#14141a}
+  .radio-pill3 .rdot{width:14px;height:14px;border-radius:50%;border:1.5px solid #d0d0d5;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .radio-pill3.selected .rdot{border-color:#14141a;background:#14141a}
+  .radio-pill3.selected .rdot::after{content:'';width:5px;height:5px;border-radius:50%;background:#fff}
+  .radio-pill3.fixed-w{width:148px}
+
+  .day-pill-row{display:flex;gap:6px;flex-wrap:wrap}
+  .day-pill{height:32px;padding:0 11px;border:1px solid #dedede;border-radius:8px;background:#fff;font-size:12px;font-weight:500;color:#616161;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .day-pill.selected{background:#333;border-color:#333;color:#fff}
+
+  /* Tournament Organization flow extras */
+  .option-card-group{display:flex;flex-direction:column;gap:8px}
+  .option-card{display:flex;align-items:center;gap:12px;width:100%;border:1px solid #dedede;border-radius:10px;padding:10px 17px;cursor:pointer;background:#fff}
+  .option-card.selected{background:#ebebeb;border-color:#b3b3b3}
+  .option-card .opt-radio{width:20px;height:20px;border-radius:50%;border:1px solid #b3b3b3;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+  .option-card.selected .opt-radio{border-color:#333}
+  .option-card.selected .opt-radio::after{content:'';width:10px;height:10px;border-radius:50%;background:#333}
+  .option-card .opt-text{display:flex;flex-direction:column}
+  .option-card .opt-title{font-size:14px;color:#212121}
+  .option-card.selected .opt-title{font-weight:500}
+  .option-card .opt-sub{font-size:11px;font-weight:500;color:#9e9e9e}
+
+  /* Vendor flow extras */
+  .checkbox-grid-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+  .step-form textarea{border:1px solid #e0e0e5;border-radius:10px;padding:13px 17px;font-size:13px;color:#14141a;outline:none;font-family:inherit;width:100%;resize:vertical}
+  .step-form textarea::placeholder{color:#9e9e9e}
+  .upload-zone{border:2px dashed #dedede;border-radius:10px;padding:26px 20px;text-align:center;background:#f9f9f9;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .upload-zone p{font-size:14px;font-weight:500;color:#616161;margin:0}
+  .upload-zone .hint{font-size:12px;font-weight:400;color:#9e9e9e}
+  .upload-zone button{margin-top:4px;padding:8px 17px;border:1px solid #dedede;border-radius:10px;background:#fff;font-size:13px;font-weight:500;color:#616161;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+
+<nav class="nav"><span class="nav-logo">Clubbi</span></nav>
+
+<!-- SCREEN 1 — Select org type -->
+<div class="screen active" id="s1">
+  <div class="shell">
+    <div class="card">
+      <h1>Sign up on Clubbi</h1>
+
+      <div class="question">
+        <p class="q-title">What type of organization?</p>
+        <p class="q-sub">Tell us how you plan to use Clubbi so we can set up the right account for you.</p>
+      </div>
+
+      <div class="org-options" id="orgOptions">
+        <button class="org-option" data-value="league" data-label="League">
+          <span class="org-text">
+            <span class="title">League</span>
+            <span class="desc">Conferences, nested divisions &amp; full MLB stats</span>
+          </span>
+          <span class="check"></span>
+        </button>
+        <button class="org-option" data-value="club" data-label="Club">
+          <span class="org-text">
+            <span class="title">Club</span>
+            <span class="desc">Group of teams under one banner</span>
+          </span>
+          <span class="check"></span>
+        </button>
+        <button class="org-option" data-value="team" data-label="Team">
+          <span class="org-text">
+            <span class="title">Team</span>
+            <span class="desc">Standalone or member of a club/league</span>
+          </span>
+          <span class="check"></span>
+        </button>
+        <button class="org-option" data-value="tournament" data-label="Tournament Organization">
+          <span class="org-text">
+            <span class="title">Tournament Organization</span>
+            <span class="desc">Run tournaments across venues</span>
+          </span>
+          <span class="check"></span>
+        </button>
+        <button class="org-option" data-value="vendor" data-label="Vendor">
+          <span class="org-text">
+            <span class="title">Vendor</span>
+            <span class="desc">Serve leagues, teams and clubs</span>
+          </span>
+          <span class="check"></span>
+        </button>
+      </div>
+
+      <button class="btn-continue" id="continueBtn" disabled>
+        Continue
+        <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.917 7h8.166M8.167 3.5 11.667 7l-3.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <p class="signin-row">Already have an account?<a href="#">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 2 — Create account -->
+<div class="screen" id="s2">
+  <div class="shell">
+    <div class="card">
+      <div class="topbar-row">
+        <button class="back-btn" onclick="goTo('s1')">
+          <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.75 3.5 5.25 7l3.5 3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Back
+        </button>
+        <div class="org-tag-wrap">
+          <span class="org-tag" id="orgTag">League</span>
+        </div>
+      </div>
+
+      <div class="form-heading">
+        <h2>Create your account on clubbi</h2>
+        <p>Create your Clubbi account and start managing your baseball or softball organization in one place.</p>
+      </div>
+
+      <div class="form-fields">
+        <div class="field-row">
+          <div class="field">
+            <label>First name *</label>
+            <input type="text" placeholder="Jane">
+          </div>
+          <div class="field">
+            <label>Last name *</label>
+            <input type="text" placeholder="Smith">
+          </div>
+        </div>
+        <div class="field">
+          <label>Email address *</label>
+          <input type="email" placeholder="jane@example.com">
+        </div>
+        <div class="field field-password">
+          <label>Password *</label>
+          <input type="password" placeholder="Min. 8 characters">
+          <button type="button" class="toggle-eye" onclick="togglePassword(this)">
+            <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7s2.25-4.375 6-4.375S13 7 13 7s-2.25 4.375-6 4.375S1 7 1 7Z" stroke="currentColor" stroke-width="1.1"/><circle cx="7" cy="7" r="1.75" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+        </div>
+        <div class="field field-password">
+          <label>Confirm Password *</label>
+          <input type="password" placeholder="Repeat password">
+          <button type="button" class="toggle-eye" onclick="togglePassword(this)">
+            <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7s2.25-4.375 6-4.375S13 7 13 7s-2.25 4.375-6 4.375S1 7 1 7Z" stroke="currentColor" stroke-width="1.1"/><circle cx="7" cy="7" r="1.75" stroke="currentColor" stroke-width="1.1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="goToAccountReady()">Continue →</button>
+
+      <p class="signin-row">Already have an account?<a href="#">Sign in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3 — Account ready -->
+<div class="screen" id="s3">
+  <div class="shell">
+    <div class="card success-card">
+      <div class="success-icon"></div>
+      <h2>Your account is ready!</h2>
+      <p id="readyText">Your Clubbi account has been created. Let's set up your League workspace with conferences, nested divisions, and full stats tracking.</p>
+      <button class="btn-dark" id="setupBtn">Set Up League</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 4 — Step 1: League information -->
+<div class="screen" id="s4">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row">
+          <div class="mock-block"></div>
+          <div class="mock-block"></div>
+        </div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your league account</h2></div>
+        <p class="progress-label">Step 1 of 6</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:16.6%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">League information</p>
+          <p class="step-sub">Tell us about your organization so we can create your league workspace.</p>
+        </div>
+        <div class="step-form">
+          <div class="field">
+            <label>League name *</label>
+            <input type="text" placeholder="e.g. Dallas Metro Baseball League">
+          </div>
+          <div class="field">
+            <label>Your role at League</label>
+            <select id="roleSelect">
+              <option>Select your role</option>
+              <option>Commissioner</option>
+              <option>League Director</option>
+              <option>Administrator</option>
+              <option>Coordinator</option>
+              <option>President</option>
+              <option>Owner</option>
+              <option>Accountant</option>
+              <option>Other</option>
+            </select>
+            <p class="field-hint">Choose the role you'll have in this league.</p>
+          </div>
+          <div class="field" id="otherRoleField" style="display:none">
+            <label>Please specify your role</label>
+            <input type="text" id="otherRoleInput" placeholder="e.g. Volunteer Coordinator">
+          </div>
+          <div class="field">
+            <label>Legal business name</label>
+            <input type="text" placeholder="e.g. Dallas Metro Baseball LLC">
+          </div>
+          <div class="field">
+            <label>EIN</label>
+            <input type="text" placeholder="e.g. 12-3456789">
+          </div>
+          <div class="field">
+            <label>Sport *</label>
+            <div class="radio-inline-row" id="sportRadio">
+              <div class="radio-pill2 selected" data-value="baseball">
+                <span class="rdot"></span>Baseball
+              </div>
+              <div class="radio-pill2" data-value="softball">
+                <span class="rdot"></span>Softball
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Region / location *</label>
+            <input type="text" placeholder="Dallas, TX">
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s3')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s5')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 5 — Step 2: Conferences & Divisions -->
+<div class="screen" id="s5">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row">
+          <div class="mock-block"></div>
+          <div class="mock-block"></div>
+        </div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your league account</h2></div>
+        <p class="progress-label">Step 2 of 6</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:33.3%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Conferences &amp; Divisions</p>
+          <p class="step-sub">Build your league hierarchy — conferences contain divisions, divisions contain teams.</p>
+        </div>
+        <div class="step-form">
+          <div class="toggle-row2" id="confToggleRow">
+            <div class="trow-text">
+              <p class="trow-title">Use conferences?</p>
+              <p class="trow-sub">Group your divisions under named conferences (e.g. East / West, American / National).</p>
+            </div>
+            <div class="toggle2" id="confToggle"><div class="knob"></div></div>
+          </div>
+
+          <div id="confBuilder" style="display:none;flex-direction:column;gap:8px">
+            <label style="font-size:13px;font-weight:500;color:#14141a">Conferences &amp; their divisions</label>
+            <div id="confList"></div>
+            <button type="button" class="add-conference-btn" id="addConferenceBtn">+ Add conference</button>
+          </div>
+
+          <div class="field">
+            <label>First season</label>
+            <input type="text" placeholder="e.g. Spring 2025">
+          </div>
+          <div class="field-row" style="display:flex;gap:16px">
+            <div class="field" style="flex:1">
+              <label>Season start date</label>
+              <input type="date">
+            </div>
+            <div class="field" style="flex:1">
+              <label>Season end date</label>
+              <input type="date">
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s4')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s6')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 6 — Step 3: Add your teams -->
+<div class="screen" id="s6">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row">
+          <div class="mock-block"></div>
+          <div class="mock-block"></div>
+        </div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your league account</h2></div>
+        <p class="progress-label">Step 3 of 6</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:50%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Add your teams</p>
+          <p class="step-sub">Add teams and place them in your conference/division hierarchy.</p>
+        </div>
+        <div class="step-form">
+          <div class="field">
+            <label>Number of teams *</label>
+            <input type="text" placeholder="e.g. 14" id="numTeams">
+            <p class="field-hint">You can add or import additional teams later.</p>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#14141a;display:block;margin-bottom:8px">Team placement</label>
+            <div class="team-table">
+              <div class="team-table-head"><span>Team</span><span>Conference</span><span>Division</span><span></span></div>
+              <div id="teamRows">
+                <div class="team-row">
+                  <input type="text" value="Houston Hawks">
+                  <select><option>Unassigned</option></select>
+                  <select><option>Unassigned</option></select>
+                  <button type="button" class="team-remove" onclick="this.closest('.team-row').remove()">✕</button>
+                </div>
+                <div class="team-row">
+                  <input type="text" value="Dallas Eagles">
+                  <select><option>Unassigned</option></select>
+                  <select><option>Unassigned</option></select>
+                  <button type="button" class="team-remove" onclick="this.closest('.team-row').remove()">✕</button>
+                </div>
+              </div>
+            </div>
+            <div class="add-team-box">
+              <input type="text" placeholder="Team name" id="newTeamName">
+              <div class="add-team-row2">
+                <select id="newTeamConference"><option>Unassigned</option></select>
+                <select id="newTeamDivision"><option>Unassigned</option></select>
+                <button type="button" class="add-team-btn" id="addTeamBtn">+ Add</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="toggle-row2" id="inviteToggleRow">
+            <div class="trow-text">
+              <p class="trow-title">Invite teams now?</p>
+              <p class="trow-sub">Send invitations so team administrators can join your league workspace.</p>
+            </div>
+            <div class="toggle2" id="inviteToggle"><div class="knob"></div></div>
+          </div>
+
+          <div id="inviteBuilder" style="display:none;flex-direction:column;gap:8px">
+            <label style="font-size:13px;font-weight:500;color:#14141a">Invite teams via email</label>
+            <div id="inviteList"></div>
+            <button type="button" class="add-invite-btn" id="addInviteBtn">+ Add another invitation</button>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s5')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s7')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 7 — Step 4: League operations -->
+<div class="screen" id="s7">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your league account</h2></div>
+        <p class="progress-label">Step 4 of 6</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:66.6%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">League operations</p>
+          <p class="step-sub">Configure the operational rules and financial settings your member teams will follow.</p>
+        </div>
+        <div class="step-form">
+          <div class="toggle-row2" id="ticketingToggleRow">
+            <div class="trow-text">
+              <p class="trow-title">Require teams to use Clubbi Ticketing?</p>
+              <p class="trow-sub">Teams sell tickets through Clubbi, and your league automatically receives its share of each ticket sale.</p>
+            </div>
+            <div class="toggle2" id="ticketingToggle"><div class="knob"></div></div>
+          </div>
+          <div id="ticketingFields" class="sub-fields" style="display:none">
+            <div class="field-row2">
+              <div class="field"><label>League's share of ticket revenue (%)</label><input type="text" placeholder="e.g. 10%"></div>
+              <div class="field"><label>League share of Clubbi convenience fee</label><input type="text" placeholder="e.g. 5%"></div>
+            </div>
+            <div class="field">
+              <label>Billing cadence</label>
+              <select><option>Select cadence</option><option>Per season</option><option>Monthly</option><option>Annually</option></select>
+            </div>
+          </div>
+
+          <div class="toggle-row2" id="vendorsToggleRow">
+            <div class="trow-text">
+              <p class="trow-title">Require approved vendors?</p>
+              <p class="trow-sub">Limit teams to league-approved merchandise, equipment, or service providers.</p>
+            </div>
+            <div class="toggle2" id="vendorsToggle"><div class="knob"></div></div>
+          </div>
+          <div id="vendorsFields" class="sub-fields" style="display:none">
+            <div class="field">
+              <label>Select Vendor</label>
+              <select><option>Select vendor</option><option>Pro Sports Kit Co.</option><option>Diamond Athletics</option></select>
+            </div>
+          </div>
+
+          <div class="toggle-row2" id="franchiseToggleRow">
+            <div class="trow-text">
+              <p class="trow-title">Charge franchise fees or royalties?</p>
+              <p class="trow-sub">Automatically apply annual fees or revenue-sharing to member teams.</p>
+            </div>
+            <div class="toggle2" id="franchiseToggle"><div class="knob"></div></div>
+          </div>
+          <div id="franchiseFields" class="sub-fields" style="display:none">
+            <div class="field-row2">
+              <div class="field">
+                <label>Structure</label>
+                <select id="franchiseStructure"><option>Annual flat fee</option><option>% of revenue</option><option>Per-team royalty</option><option>Custom</option></select>
+              </div>
+              <div class="field"><label id="franchiseRateLabel">Annual flat rate</label><input type="text" id="franchiseRateInput" placeholder="$ 150.00"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s6')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s8')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 8 — Step 5: Competition settings -->
+<div class="screen" id="s8">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your league account</h2></div>
+        <p class="progress-label">Step 5 of 6</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:83.3%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Competition settings</p>
+          <p class="step-sub">Customize how your league tracks performance and runs playoffs.</p>
+        </div>
+        <div class="step-form">
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#14141a;display:block;margin-bottom:12px">Featured statistics</label>
+
+            <div class="stat-category">
+              <span class="stat-cat-label">Batting</span>
+              <div class="pill-group" data-group="batting">
+                <div class="pill-multi on">AVG</div><div class="pill-multi">H</div><div class="pill-multi">1B</div><div class="pill-multi">2B</div><div class="pill-multi">3B</div><div class="pill-multi on">HR</div><div class="pill-multi on">RBI</div><div class="pill-multi">R</div><div class="pill-multi">BB</div><div class="pill-multi on">SO (K)</div><div class="pill-multi on">SB</div><div class="pill-multi">CS</div><div class="pill-multi">OPS</div><div class="pill-multi">SLG</div><div class="pill-multi on">OBP</div><div class="pill-multi">TB</div><div class="pill-multi">XBH</div><div class="pill-multi">HBP</div><div class="pill-multi on">SAC</div><div class="pill-multi">SF</div><div class="pill-multi">GIDP</div><div class="pill-multi on">PA</div><div class="pill-multi on">AB</div>
+              </div>
+            </div>
+
+            <div class="stat-category">
+              <span class="stat-cat-label">Pitching</span>
+              <div class="pill-group" data-group="pitching">
+                <div class="pill-multi on">W</div><div class="pill-multi">L</div><div class="pill-multi">SV</div><div class="pill-multi">HLD</div><div class="pill-multi">ERA</div><div class="pill-multi">IP</div><div class="pill-multi">H</div><div class="pill-multi">R</div><div class="pill-multi">ER</div><div class="pill-multi">BB</div><div class="pill-multi">SO (K)</div><div class="pill-multi on">WHIP</div><div class="pill-multi">BAA</div><div class="pill-multi">HR allowed</div><div class="pill-multi">HBP</div><div class="pill-multi">WP</div><div class="pill-multi">BK</div><div class="pill-multi">K/9</div><div class="pill-multi">BB/9</div><div class="pill-multi">K/BB</div><div class="pill-multi">QS</div><div class="pill-multi">CG</div><div class="pill-multi">SHO</div>
+              </div>
+            </div>
+
+            <div class="stat-category">
+              <span class="stat-cat-label">Fielding</span>
+              <div class="pill-group" data-group="fielding">
+                <div class="pill-multi">PO</div><div class="pill-multi">A</div><div class="pill-multi">E</div><div class="pill-multi">FPCT</div><div class="pill-multi">DP</div><div class="pill-multi">TP</div><div class="pill-multi">PB</div><div class="pill-multi">CS%</div><div class="pill-multi">INN</div>
+              </div>
+            </div>
+
+            <div class="stat-category" style="margin-bottom:0">
+              <span class="stat-cat-label">Team/Standings</span>
+              <div class="pill-group" data-group="standings">
+                <div class="pill-multi">W-L</div><div class="pill-multi">Win %</div><div class="pill-multi">GB</div><div class="pill-multi">Runs For</div><div class="pill-multi">Runs Against</div><div class="pill-multi">Run Differential</div><div class="pill-multi">Streak</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-row2">
+            <div class="field"><label>Playoff bracket size</label><input type="text" placeholder="e.g. 8 teams"></div>
+            <div class="field"><label>Qualifying teams</label><input type="text" placeholder="e.g. 6"></div>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#14141a;display:block;margin-bottom:8px">Seeding method</label>
+            <div class="radio-choice-row" id="seedingRadio">
+              <div class="radio-choice selected" data-value="winpct"><span class="rdot"></span>Winning percentage</div>
+              <div class="radio-choice" data-value="wl"><span class="rdot"></span>Win–loss record</div>
+              <div class="radio-choice" data-value="manual"><span class="rdot"></span>Manual seeding</div>
+            </div>
+          </div>
+
+          <div class="toggle-row2" id="officialsToggleRow">
+            <div class="trow-text">
+              <p class="trow-title">Manage officials or umpires?</p>
+              <p class="trow-sub">Assign officials to games and track crew sizes and game payments.</p>
+            </div>
+            <div class="toggle2" id="officialsToggle"><div class="knob"></div></div>
+          </div>
+          <div id="officialsFields" class="sub-fields" style="display:none">
+            <div class="field-row2">
+              <div class="field"><label>Crew size</label><input type="text" placeholder="e.g. 3"></div>
+              <div class="field"><label>Rate per game ($)</label><input type="text" placeholder="e.g. 75"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s7')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s9')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 9 — Step 6: Website & staff -->
+<div class="screen" id="s9">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your league account</h2></div>
+        <p class="progress-label">Step 6 of 6</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:100%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Website &amp; staff</p>
+          <p class="step-sub">Almost done — set up your league site and invite your team.</p>
+        </div>
+        <div class="step-form">
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Would you like to build your league site on Clubbi?</label>
+            <div class="choice-row" id="siteChoiceRow">
+              <div class="choice-btn selected" data-value="yes"><span class="choice-radio"></span>Yes, build on Clubbi</div>
+              <div class="choice-btn" data-value="no"><span class="choice-radio"></span>No thanks</div>
+            </div>
+          </div>
+
+          <div class="field" id="subdomainField">
+            <label>Your subdomain prefix *</label>
+            <input type="text" placeholder="e.g. dallasbaseball">
+            <p class="field-hint">Your public site will be: <strong id="subdomainPreview">yourleague</strong>.clubbi.com</p>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Invite staff members</label>
+            <div class="staff-table">
+              <div class="staff-table-head"><span>Name</span><span>Email</span><span>Role</span><span style="flex:0 0 20px"></span></div>
+              <div id="staffRows">
+                <div class="staff-row">
+                  <input type="text" value="Sarah Johnson">
+                  <input type="text" value="sarah@dallaseagles.com">
+                  <select><option>Commissioner</option><option>President</option><option>Owner</option><option>League Director</option><option selected>Administrator</option><option>Coordinator</option><option>Accountant</option><option>Other</option></select>
+                  <button type="button" class="staff-remove" onclick="this.closest('.staff-row').remove()">✕</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-staff-btn" id="addStaffBtn" style="margin-top:8px">+ Add another staff member</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-dark-full" id="launchBtn" style="flex:none;width:100%;height:45px">Launch League workspace</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 10 — Club: Account ready -->
+<div class="screen" id="s10">
+  <div class="shell">
+    <div class="card success-card">
+      <div class="success-icon"></div>
+      <h2>Your account is ready!</h2>
+      <p>Welcome to Clubbi! Your account has been created successfully. Let's set up your club so you can start managing teams, registrations, schedules, and more.</p>
+      <button class="btn-dark" id="clubSetupBtn">Set Up Club</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 11 — Club Step 1: Club information -->
+<div class="screen" id="s11">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your club</h2></div>
+        <p class="progress-label">Step 1 of 4</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:25%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Club information</p>
+          <p class="step-sub">Start with a few details about your organization.</p>
+        </div>
+        <div class="step-form">
+          <div class="field">
+            <label>Club name</label>
+            <input type="text" placeholder="e.g. Dallas Baseball Club">
+          </div>
+          <div class="field">
+            <label>Your role at Club</label>
+            <select id="clubRoleSelect">
+              <option>Select your role</option>
+              <option>Commissioner</option>
+              <option>President</option>
+              <option>Owner</option>
+              <option>League Director</option>
+              <option>Administrator</option>
+              <option>Coordinator</option>
+              <option>Accountant</option>
+              <option>Other</option>
+            </select>
+            <p class="field-hint">Choose the role you'll have in this club.</p>
+          </div>
+          <div class="field" id="clubOtherRoleField" style="display:none">
+            <label>Please specify your role</label>
+            <input type="text" placeholder="e.g. Volunteer Coordinator">
+          </div>
+          <div class="field">
+            <label>Legal business name</label>
+            <input type="text">
+          </div>
+          <div class="field">
+            <label>EIN</label>
+            <input type="text">
+          </div>
+          <div class="field">
+            <label>Sport *</label>
+            <div class="radio-inline-row" id="clubSportRadio">
+              <div class="radio-pill2 selected" data-value="baseball"><span class="rdot"></span>Baseball</div>
+              <div class="radio-pill2" data-value="softball"><span class="rdot"></span>Softball</div>
+              <div class="radio-pill2" data-value="both"><span class="rdot"></span>Both</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s10')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s12')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 12 — Club Step 2: Add your teams -->
+<div class="screen" id="s12">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your club</h2></div>
+        <p class="progress-label">Step 2 of 4</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:50%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Add your teams</p>
+          <p class="step-sub">Add your team structure so everything stays organized from day one.</p>
+        </div>
+        <div class="step-form">
+          <div class="field">
+            <label>How many teams does your club have?</label>
+            <input type="text" placeholder="e.g. 6">
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:12px">Gender categories (select all that apply)</label>
+            <div class="checkbox-grid" id="genderCheckGroup">
+              <div class="checkbox-pill checked" data-value="boys"><span class="cbox"></span>Boys / Men</div>
+              <div class="checkbox-pill checked" data-value="girls"><span class="cbox"></span>Girls / Women</div>
+              <div class="checkbox-pill" data-value="mixed"><span class="cbox"></span>Mixed / Co-ed</div>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:12px">Age groups offered (select all that apply)</label>
+            <div class="checkbox-grid" id="ageCheckGroup">
+              <div class="checkbox-pill" data-value="u5"><span class="cbox"></span>Under 5 (U5)</div>
+              <div class="checkbox-pill" data-value="u6"><span class="cbox"></span>Under 6 (U6)</div>
+              <div class="checkbox-pill" data-value="u7"><span class="cbox"></span>Under 7 (U7)</div>
+              <div class="checkbox-pill checked" data-value="u8"><span class="cbox"></span>Under 8 (U8)</div>
+              <div class="checkbox-pill" data-value="u9"><span class="cbox"></span>Under 9 (U9)</div>
+              <div class="checkbox-pill" data-value="u10"><span class="cbox"></span>Under 10 (U10)</div>
+              <div class="checkbox-pill" data-value="u11"><span class="cbox"></span>Under 11 (U11)</div>
+              <div class="checkbox-pill" data-value="u12"><span class="cbox"></span>Under 12 (U12)</div>
+              <div class="checkbox-pill" data-value="u13"><span class="cbox"></span>Under 13 (U13)</div>
+              <div class="checkbox-pill" data-value="u14"><span class="cbox"></span>Under 14 (U14)</div>
+              <div class="checkbox-pill" data-value="u15"><span class="cbox"></span>Under 15 (U15)</div>
+              <div class="checkbox-pill" data-value="u16"><span class="cbox"></span>Under 16 (U16)</div>
+              <div class="checkbox-pill" data-value="u17"><span class="cbox"></span>Under 17 (U17)</div>
+              <div class="checkbox-pill" data-value="u18"><span class="cbox"></span>Under 18 (U18)</div>
+              <div class="checkbox-pill" data-value="adult"><span class="cbox"></span>Adult / Open age</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s11')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s13')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 13 — Club Step 3: Configure fees & seasons -->
+<div class="screen" id="s13">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your club</h2></div>
+        <p class="progress-label">Step 3 of 4</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:75%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Configure fees &amp; seasons</p>
+          <p class="step-sub">Configure fees, payment options, venues, and seasons.</p>
+        </div>
+        <div class="step-form">
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Do you charge membership / registration fees?</label>
+            <div class="choice-row choice-col" id="feesChoiceRow">
+              <div class="choice-btn selected" data-value="yes"><span class="choice-radio"></span>Yes — I want to set up fees</div>
+              <div class="choice-btn" data-value="no"><span class="choice-radio"></span>No — fees managed externally</div>
+            </div>
+          </div>
+
+          <div id="feesGreyBox" class="grey-box">
+            <div class="field-row2">
+              <div class="field"><label>Seasonal fee</label><input type="text" placeholder="$ 150.00"></div>
+              <div class="field">
+                <label>Billing cadence</label>
+                <select><option>Select cadence</option><option>Per season</option><option>Monthly</option><option>Annually</option></select>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:12px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Payment methods accepted</label>
+              <div class="checkbox-grid" id="paymentCheckGroup">
+                <div class="checkbox-pill checked" data-value="online"><span class="cbox"></span>Online (card / bank transfer)</div>
+                <div class="checkbox-pill" data-value="cash"><span class="cbox"></span>In-person / cash</div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Do you organise internal games between your own teams?</label>
+            <div class="choice-row" id="internalGamesChoiceRow">
+              <div class="choice-btn wide selected" data-value="yes"><span class="choice-radio"></span>Yes</div>
+              <div class="choice-btn wide" data-value="no"><span class="choice-radio"></span>No</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Home venue / facility</label>
+            <select><option>Select venue</option><option>Add a venue later</option></select>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:12px">Typical season(s)</label>
+            <div class="checkbox-grid" id="seasonCheckGroup">
+              <div class="checkbox-pill checked" data-value="spring"><span class="cbox"></span>Spring</div>
+              <div class="checkbox-pill checked" data-value="fall"><span class="cbox"></span>Fall</div>
+              <div class="checkbox-pill" data-value="summer"><span class="cbox"></span>Summer</div>
+              <div class="checkbox-pill" data-value="winter"><span class="cbox"></span>Winter / Indoor</div>
+            </div>
+          </div>
+
+          <div class="toggle-row2" id="clubVendorsToggleRow">
+            <div class="trow-text">
+              <p class="trow-title">Require vendors?</p>
+              <p class="trow-sub">Do you want to set up preselected vendor for your club</p>
+            </div>
+            <div class="toggle2 on" id="clubVendorsToggle"><div class="knob"></div></div>
+          </div>
+          <div id="clubVendorsFields" class="sub-fields" style="display:flex">
+            <div class="field">
+              <label>Select Vendor</label>
+              <select><option>Select vendor</option><option>Pro Sports Kit Co.</option><option>Diamond Athletics</option></select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s12')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s14')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 14 — Club Step 4: Website & staff -->
+<div class="screen" id="s14">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your club</h2></div>
+        <p class="progress-label">Step 4 of 4</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:100%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Website &amp; staff</p>
+          <p class="step-sub">Almost done — set up your league site and invite your team.</p>
+        </div>
+        <div class="step-form">
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Would you like to build your league site on Clubbi?</label>
+            <div class="choice-row" id="clubSiteChoiceRow">
+              <div class="choice-btn wide selected" data-value="yes"><span class="choice-radio"></span>Yes, build on Clubbi</div>
+              <div class="choice-btn wide" data-value="no"><span class="choice-radio"></span>No thanks</div>
+            </div>
+          </div>
+
+          <div class="field" id="clubSubdomainField">
+            <label>Your subdomain prefix *</label>
+            <input type="text" placeholder="e.g. dallasbaseballclub">
+            <p class="field-hint">Your public site will be: <strong id="clubSubdomainPreview">yourclub</strong>.clubbi.com</p>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Invite staff members</label>
+            <div class="staff-table">
+              <div class="staff-table-head"><span>Name</span><span>Email</span><span>Role</span><span style="flex:0 0 20px"></span></div>
+              <div id="clubStaffRows">
+                <div class="staff-row">
+                  <input type="text" value="Sarah Johnson">
+                  <input type="text" value="sarah@dallaseagles.com">
+                  <select><option>Commissioner</option><option>President</option><option>Owner</option><option>League Director</option><option selected>Administrator</option><option>Coordinator</option><option>Accountant</option><option>Other</option></select>
+                  <button type="button" class="staff-remove" onclick="this.closest('.staff-row').remove()">✕</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-staff-btn" id="addClubStaffBtn" style="margin-top:8px">+ Invite another staff member</button>
+          </div>
+
+          <div class="field">
+            <label>Who will approve requests</label>
+            <select><option>Select approver</option><option>Club Owner</option><option>Administrator</option></select>
+          </div>
+        </div>
+      </div>
+      <button class="btn-dark-full" id="launchClubBtn" style="flex:none;width:100%;height:45px">Launch club workspace</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 15 — Team: Account ready -->
+<div class="screen" id="s15">
+  <div class="shell">
+    <div class="card success-card">
+      <div class="success-icon"></div>
+      <h2>Your account is ready!</h2>
+      <p>Welcome to Clubbi! Your Team account has been created. Let's set up your team so you can start managing rosters, schedules, and more.</p>
+      <button class="btn-dark" id="teamSetupBtn">Set Up Team</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 16 — Team Step 1: Team information -->
+<div class="screen" id="s16">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your team</h2></div>
+        <p class="progress-label">Step 1 of 5</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:20%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Team information</p>
+          <p class="step-sub">Set up the basics of your team to personalize your workspace.</p>
+        </div>
+        <div class="step-form">
+          <div class="field">
+            <label>Team name</label>
+            <input type="text" placeholder="e.g. Dallas Eagles">
+          </div>
+          <div class="field">
+            <label>Your role in team</label>
+            <select id="teamRoleSelect">
+              <option>Select your role</option>
+              <option>Head Coach</option>
+              <option>Assistant Coach</option>
+              <option>Team Manager</option>
+              <option>Parent Volunteer</option>
+              <option>Player</option>
+              <option>Administrator</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field" id="teamOtherRoleField" style="display:none">
+            <label>Please specify your role</label>
+            <input type="text" placeholder="e.g. Team Statistician">
+          </div>
+          <div class="field">
+            <label>Age group / division</label>
+            <select>
+              <option>Select age group</option>
+              <option>U8</option>
+              <option>U10</option>
+              <option>U12</option>
+              <option>U14</option>
+              <option>U16</option>
+              <option>U18</option>
+              <option>Adult / Open age</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:500;color:#595961;display:block;margin-bottom:8px">Primary sport *</label>
+            <div class="radio-pill-group" id="teamSportRadio">
+              <div class="radio-pill3 selected" data-value="baseball"><span class="rdot"></span>Baseball</div>
+              <div class="radio-pill3" data-value="softball"><span class="rdot"></span>Softball</div>
+            </div>
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:500;color:#595961;display:block;margin-bottom:8px">Gender category</label>
+            <div class="radio-pill-group" id="teamGenderRadio">
+              <div class="radio-pill3 selected" data-value="boys"><span class="rdot"></span>Boys / Men</div>
+              <div class="radio-pill3" data-value="girls"><span class="rdot"></span>Girls / Women</div>
+              <div class="radio-pill3" data-value="mixed"><span class="rdot"></span>Mixed / Co-ed</div>
+            </div>
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:500;color:#595961;display:block;margin-bottom:8px">Team Level</label>
+            <div class="radio-pill-group" id="teamLevelRadio">
+              <div class="radio-pill3 fixed-w selected" data-value="recreational"><span class="rdot"></span>Recreational</div>
+              <div class="radio-pill3 fixed-w" data-value="travel"><span class="rdot"></span>Travel/Club</div>
+              <div class="radio-pill3 fixed-w" data-value="showcase"><span class="rdot"></span>Showcase</div>
+              <div class="radio-pill3 fixed-w" data-value="allstar"><span class="rdot"></span>All-Star</div>
+              <div class="radio-pill3 fixed-w" data-value="middleschool"><span class="rdot"></span>Middle School</div>
+              <div class="radio-pill3 fixed-w" data-value="highschool"><span class="rdot"></span>High School</div>
+              <div class="radio-pill3 fixed-w" data-value="collegiate"><span class="rdot"></span>Collegiate</div>
+              <div class="radio-pill3 fixed-w" data-value="adultmens"><span class="rdot"></span>Adult/Men's</div>
+              <div class="radio-pill3 fixed-w" data-value="womensleague"><span class="rdot"></span>Women's League</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s15')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s17')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 17 — Team Step 2: Coach & staff -->
+<div class="screen" id="s17">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your team</h2></div>
+        <p class="progress-label">Step 2 of 5</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:40%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Coach &amp; staff</p>
+          <p class="step-sub">Add your coaching team and invite additional staff.</p>
+        </div>
+        <div class="step-form">
+          <div class="field">
+            <label>Head coach name</label>
+            <input type="text">
+          </div>
+          <div class="field">
+            <label>Head coach email</label>
+            <input type="email">
+          </div>
+          <div class="field">
+            <label>Head coach Phone</label>
+            <input type="text">
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s16')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s18')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 18 — Team Step 3: League & schedule -->
+<div class="screen" id="s18">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your team</h2></div>
+        <p class="progress-label">Step 3 of 5</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:60%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">League &amp; schedule</p>
+          <p class="step-sub">Configure your league, venues, and training schedule.</p>
+        </div>
+        <div class="step-form">
+          <div class="toggle-row2" id="teamLeagueToggleRow">
+            <div class="trow-text">
+              <p class="trow-title">Are you part of a league or club?</p>
+              <p class="trow-sub">If you are part of existing league or club you can select your league from here</p>
+            </div>
+            <div class="toggle2" id="teamLeagueToggle"><div class="knob"></div></div>
+          </div>
+          <div id="teamLeagueFields" class="sub-fields" style="display:none">
+            <div class="field">
+              <label>League affiliation</label>
+              <select><option>Select league</option><option>Dallas Metro Baseball League</option><option>Add later</option></select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Division</label>
+            <input type="text" placeholder="e.g. Division 2">
+          </div>
+          <div class="field">
+            <label>Home practice venue</label>
+            <input type="text">
+          </div>
+          <div class="field">
+            <label>Game day venue</label>
+            <input type="text" placeholder="Venue name or address">
+          </div>
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Do you sell tickets to your home games?</label>
+            <div class="choice-row" id="teamTicketsChoiceRow">
+              <div class="choice-btn wide selected" data-value="yes"><span class="choice-radio"></span>Yes</div>
+              <div class="choice-btn wide" data-value="no"><span class="choice-radio"></span>No</div>
+            </div>
+          </div>
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Typical practice days</label>
+            <div class="day-pill-row" id="teamPracticeDays">
+              <div class="day-pill" data-day="mon">Mon</div>
+              <div class="day-pill selected" data-day="tue">Tue</div>
+              <div class="day-pill" data-day="wed">Wed</div>
+              <div class="day-pill selected" data-day="thu">Thu</div>
+              <div class="day-pill" data-day="fri">Fri</div>
+              <div class="day-pill" data-day="sat">Sat</div>
+              <div class="day-pill" data-day="sun">Sun</div>
+            </div>
+          </div>
+          <div class="field">
+            <label>Usual practice time</label>
+            <select><option>Select time</option><option>Morning (6am–9am)</option><option>Afternoon (3pm–6pm)</option><option>Evening (6pm–9pm)</option></select>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s17')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s19')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 19 — Team Step 4: Merchandise & vendors -->
+<div class="screen" id="s19">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your team</h2></div>
+        <p class="progress-label">Step 4 of 5</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:80%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Merchandise &amp; vendors</p>
+          <p class="step-sub">Choose your merchandise and vendor preferences.</p>
+        </div>
+        <div class="step-form">
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Do you want a merchandise store?</label>
+            <div class="choice-row" id="teamMerchChoiceRow">
+              <div class="choice-btn wide selected" data-value="yes"><span class="choice-radio"></span>Yes</div>
+              <div class="choice-btn wide" data-value="no"><span class="choice-radio"></span>No</div>
+            </div>
+          </div>
+
+          <div class="toggle-row2" id="teamVendorsToggleRow">
+            <div class="trow-text">
+              <p class="trow-title">Require vendors?</p>
+              <p class="trow-sub">Do you want to set up preselected vendor for your club</p>
+            </div>
+            <div class="toggle2 on" id="teamVendorsToggle"><div class="knob"></div></div>
+          </div>
+          <div id="teamVendorsFields" class="sub-fields" style="display:flex">
+            <div class="field">
+              <label>Select your vendor</label>
+              <select><option>Select vendor</option><option>Pro Sports Kit Co.</option><option>Diamond Athletics</option></select>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Do you manage your own ballpark inventory/concessions?</label>
+            <div class="choice-row" id="teamConcessionsChoiceRow">
+              <div class="choice-btn wide selected" data-value="yes"><span class="choice-radio"></span>Yes</div>
+              <div class="choice-btn wide" data-value="no"><span class="choice-radio"></span>No</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s18')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s20')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 20 — Team Step 5: Website & staff -->
+<div class="screen" id="s20">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your team</h2></div>
+        <p class="progress-label">Step 5 of 5</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:100%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Website &amp; staff</p>
+          <p class="step-sub">Almost done — set up your league site and invite your team.</p>
+        </div>
+        <div class="step-form">
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Would you like to build your league site on Clubbi?</label>
+            <div class="choice-row" id="teamWebsiteChoiceRow">
+              <div class="choice-btn wide selected" data-value="yes"><span class="choice-radio"></span>Yes, build on Clubbi</div>
+              <div class="choice-btn wide" data-value="no"><span class="choice-radio"></span>No thanks</div>
+            </div>
+          </div>
+
+          <div class="field" id="teamSubdomainField">
+            <label>Your subdomain prefix *</label>
+            <input type="text" placeholder="e.g. dallaseagles">
+            <p class="field-hint">Your public site will be: <strong id="teamSubdomainPreview">yourteam</strong>.clubbi.com</p>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Invite staff members</label>
+            <div class="staff-table">
+              <div class="staff-table-head"><span>Name</span><span>Email</span><span>Role</span><span style="flex:0 0 20px"></span></div>
+              <div id="teamStaffRows">
+                <div class="staff-row">
+                  <input type="text" value="Sarah Johnson">
+                  <input type="text" value="sarah@dallaseagles.com">
+                  <select><option>Commissioner</option><option>President</option><option>Owner</option><option>League Director</option><option selected>Administrator</option><option>Coordinator</option><option>Accountant</option><option>Other</option></select>
+                  <button type="button" class="staff-remove" onclick="this.closest('.staff-row').remove()">✕</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-staff-btn" id="addTeamStaffBtn" style="margin-top:8px">+ Invite another staff member</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-dark-full" id="launchTeamBtn" style="flex:none;width:100%;height:45px">Launch Team workspace</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 21 — Tournament Organization: Account ready -->
+<div class="screen" id="s21">
+  <div class="shell">
+    <div class="card success-card">
+      <div class="success-icon"></div>
+      <h2>Your account is ready!</h2>
+      <p>Welcome to Clubbi! You're registered as a Tournament Organization. Next, let's set up your organization profile so you can create events, manage entries, and run competitions.</p>
+      <button class="btn-dark" id="tournSetupBtn">Set Up Organization</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 22 — Tournament Step 1: Organization details -->
+<div class="screen" id="s22">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your organization</h2></div>
+        <p class="progress-label">Step 1 of 5</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:20%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Tournament Organization details</p>
+          <p class="step-sub">Tell us about the organization running your tournaments.</p>
+        </div>
+        <div class="step-form">
+          <div class="field">
+            <label>Organization name</label>
+            <input type="text">
+          </div>
+          <div class="field">
+            <label>Primary contact name</label>
+            <input type="text">
+          </div>
+          <div class="field">
+            <label>Primary contact email</label>
+            <input type="email">
+          </div>
+          <div>
+            <label style="font-size:12px;font-weight:500;color:#595961;display:block;margin-bottom:8px">Sports hosted</label>
+            <div class="radio-pill-group" id="tournSportsRadio">
+              <div class="radio-pill3 selected" data-value="baseball"><span class="rdot"></span>Baseball</div>
+              <div class="radio-pill3" data-value="softball"><span class="rdot"></span>Softball</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s21')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s23')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 23 — Tournament Step 2: Competition details -->
+<div class="screen" id="s23">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your organization</h2></div>
+        <p class="progress-label">Step 2 of 5</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:40%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Competition details</p>
+          <p class="step-sub">Help us understand the types of competitions you run.</p>
+        </div>
+        <div class="step-form">
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:12px">Target age groups (select all that apply)</label>
+            <div class="checkbox-grid" id="tournAgeCheckGroup">
+              <div class="checkbox-pill" data-value="u5"><span class="cbox"></span>Under 5 (U5)</div>
+              <div class="checkbox-pill" data-value="u6"><span class="cbox"></span>Under 6 (U6)</div>
+              <div class="checkbox-pill" data-value="u7"><span class="cbox"></span>Under 7 (U7)</div>
+              <div class="checkbox-pill checked" data-value="u8"><span class="cbox"></span>Under 8 (U8)</div>
+              <div class="checkbox-pill" data-value="u9"><span class="cbox"></span>Under 9 (U9)</div>
+              <div class="checkbox-pill" data-value="u10"><span class="cbox"></span>Under 10 (U10)</div>
+              <div class="checkbox-pill" data-value="u11"><span class="cbox"></span>Under 11 (U11)</div>
+              <div class="checkbox-pill" data-value="u12"><span class="cbox"></span>Under 12 (U12)</div>
+              <div class="checkbox-pill" data-value="u13"><span class="cbox"></span>Under 13 (U13)</div>
+              <div class="checkbox-pill" data-value="u14"><span class="cbox"></span>Under 14 (U14)</div>
+              <div class="checkbox-pill" data-value="u15"><span class="cbox"></span>Under 15 (U15)</div>
+              <div class="checkbox-pill" data-value="u16"><span class="cbox"></span>Under 16 (U16)</div>
+              <div class="checkbox-pill" data-value="u17"><span class="cbox"></span>Under 17 (U17)</div>
+              <div class="checkbox-pill" data-value="u18"><span class="cbox"></span>Under 18 (U18)</div>
+              <div class="checkbox-pill" data-value="adult"><span class="cbox"></span>Adult / Open age</div>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:12px">Gender categories</label>
+            <div class="checkbox-grid" id="tournGenderCheckGroup">
+              <div class="checkbox-pill checked" data-value="boys"><span class="cbox"></span>Boys / Men</div>
+              <div class="checkbox-pill checked" data-value="girls"><span class="cbox"></span>Girls / Women</div>
+              <div class="checkbox-pill" data-value="mixed"><span class="cbox"></span>Mixed / Co-ed</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Max teams per event</label>
+            <select><option>Select max teams</option><option>8</option><option>16</option><option>32</option><option>64+</option></select>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Competition format</label>
+            <div class="option-card-group" id="tournFormatOptions">
+              <div class="option-card selected" data-value="roundrobin">
+                <span class="opt-radio"></span>
+                <span class="opt-text"><span class="opt-title">Round robin</span><span class="opt-sub">Every team plays each other</span></span>
+              </div>
+              <div class="option-card" data-value="knockout">
+                <span class="opt-radio"></span>
+                <span class="opt-text"><span class="opt-title">Knockout/Cup</span><span class="opt-sub">One loss and you're out</span></span>
+              </div>
+              <div class="option-card" data-value="groupknockout">
+                <span class="opt-radio"></span>
+                <span class="opt-text"><span class="opt-title">Group stage + Knockout</span><span class="opt-sub">Pool games then playoffs</span></span>
+              </div>
+              <div class="option-card" data-value="pooldoubleelim">
+                <span class="opt-radio"></span>
+                <span class="opt-text"><span class="opt-title">Pool Play + Double Elimination</span><span class="opt-sub">Pool games determine the double-elimination bracket</span></span>
+              </div>
+              <div class="option-card" data-value="doubleelim">
+                <span class="opt-radio"></span>
+                <span class="opt-text"><span class="opt-title">Double Elimination</span><span class="opt-sub">Stay alive until your second loss</span></span>
+              </div>
+              <div class="option-card" data-value="showcase">
+                <span class="opt-radio"></span>
+                <span class="opt-text"><span class="opt-title">Showcase / Exposure</span><span class="opt-sub">Games for player exposure, no champion crowned</span></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s22')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s24')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 24 — Tournament Step 3: Venues -->
+<div class="screen" id="s24">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your organization</h2></div>
+        <p class="progress-label">Step 3 of 5</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:60%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Venues</p>
+          <p class="step-sub">Where do your events take place?</p>
+        </div>
+        <div class="step-form">
+          <div class="field">
+            <label>Home Base</label>
+            <input type="text" placeholder="e.g. Dallas, TX">
+          </div>
+          <div class="field">
+            <label>Primary venue / facility</label>
+            <input type="text">
+          </div>
+          <div class="field">
+            <label>Secondary venue (optional)</label>
+            <input type="text">
+          </div>
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:12px">Typical event season(s)</label>
+            <div class="checkbox-grid" id="tournSeasonCheckGroup">
+              <div class="checkbox-pill checked" data-value="spring"><span class="cbox"></span>Spring</div>
+              <div class="checkbox-pill checked" data-value="summer"><span class="cbox"></span>Summer</div>
+              <div class="checkbox-pill" data-value="fall"><span class="cbox"></span>Fall</div>
+              <div class="checkbox-pill" data-value="winter"><span class="cbox"></span>Winter / Indoor</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s23')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s25')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 25 — Tournament Step 4: Team Registration & Fees -->
+<div class="screen" id="s25">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your organization</h2></div>
+        <p class="progress-label">Step 4 of 5</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:80%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Team Registration &amp; Fees</p>
+          <p class="step-sub">Configure how teams register for your events and what information you collect.</p>
+        </div>
+        <div class="step-form">
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Team registration</label>
+            <div class="choice-row" id="tournRegistrationChoiceRow">
+              <div class="choice-btn wide selected" data-value="open"><span class="choice-radio"></span>Open registration</div>
+              <div class="choice-btn wide" data-value="invite"><span class="choice-radio"></span>Invite-only</div>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Entry fee structure</label>
+            <div class="option-card-group" id="tournFeeOptions">
+              <div class="option-card selected" data-value="fixed">
+                <span class="opt-radio"></span>
+                <span class="opt-text"><span class="opt-title">Fixed fee per team</span><span class="opt-sub">Same price for all divisions</span></span>
+              </div>
+              <div class="option-card" data-value="tiered">
+                <span class="opt-radio"></span>
+                <span class="opt-text"><span class="opt-title">Tiered by age group</span><span class="opt-sub">Different price per division</span></span>
+              </div>
+              <div class="option-card" data-value="free">
+                <span class="opt-radio"></span>
+                <span class="opt-text"><span class="opt-title">Free — sponsored event</span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="field" id="tournFixedFeeField">
+            <label>Entry fee per team</label>
+            <input type="text" placeholder="$ 250.00">
+          </div>
+
+          <div id="tournTieredFeeBuilder" style="display:none;flex-direction:column;gap:8px">
+            <label style="font-size:13px;font-weight:500;color:#14141a">Entry fee by age group</label>
+            <div id="tournTierRows"></div>
+            <button type="button" class="add-conference-btn" id="tournAddTierBtn">+ Add age group rate</button>
+          </div>
+
+          <div class="field">
+            <label>Prize structure</label>
+            <select><option>Select prize structure</option><option>Trophies only</option><option>Cash prizes</option><option>Trophies + cash</option><option>None</option></select>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Do you sell tickets to your events?</label>
+            <div class="choice-row" id="tournTicketsChoiceRow">
+              <div class="choice-btn wide selected" data-value="yes"><span class="choice-radio"></span>Yes</div>
+              <div class="choice-btn wide" data-value="no"><span class="choice-radio"></span>No</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s24')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s26')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 26 — Tournament Step 5: Staff Invite & review -->
+<div class="screen" id="s26">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your organization</h2></div>
+        <p class="progress-label">Step 5 of 5</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:100%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Staff Invite &amp; review</p>
+          <p class="step-sub">Invite your team and confirm your details before launching your organizer workspace.</p>
+        </div>
+        <div class="step-form">
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Would you like to build your organization site on Clubbi?</label>
+            <div class="choice-row" id="tournWebsiteChoiceRow">
+              <div class="choice-btn wide selected" data-value="yes"><span class="choice-radio"></span>Yes, build on Clubbi</div>
+              <div class="choice-btn wide" data-value="no"><span class="choice-radio"></span>No thanks</div>
+            </div>
+          </div>
+
+          <div class="field" id="tournSubdomainField">
+            <label>Your subdomain prefix *</label>
+            <input type="text" placeholder="e.g. dallastournaments">
+            <p class="field-hint">Your public site will be: <strong id="tournSubdomainPreview">yourorg</strong>.clubbi.com</p>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Invite staff members</label>
+            <div class="staff-table">
+              <div class="staff-table-head"><span>Name</span><span>Email</span><span>Role</span><span style="flex:0 0 20px"></span></div>
+              <div id="tournStaffRows">
+                <div class="staff-row">
+                  <input type="text" value="Sarah Johnson">
+                  <input type="text" value="sarah@dallaseagles.com">
+                  <select><option>Commissioner</option><option>President</option><option>Owner</option><option>League Director</option><option selected>Administrator</option><option>Coordinator</option><option>Accountant</option><option>Other</option></select>
+                  <button type="button" class="staff-remove" onclick="this.closest('.staff-row').remove()">✕</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-staff-btn" id="addTournStaffBtn" style="margin-top:8px">+ Invite another staff member</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-dark-full" id="launchTournBtn" style="flex:none;width:100%;height:45px">Launch Organizer workspace</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 27 — Vendor: Account ready -->
+<div class="screen" id="s27">
+  <div class="shell">
+    <div class="card success-card">
+      <div class="success-icon"></div>
+      <h2>Your account is ready!</h2>
+      <p>Welcome to Clubbi! You're registered as a Vendor. Next, let's set up your business profile so clubs, teams, and leagues can discover and connect with you.</p>
+      <button class="btn-dark" id="vendorSetupBtn">Set Up Vendor Profile</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 28 — Vendor Step 1: Business details -->
+<div class="screen" id="s28">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your vendor account</h2></div>
+        <p class="progress-label">Step 1 of 3</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:33.3%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Business details</p>
+          <p class="step-sub">Tell us about your business so clubs and teams can find and connect with you.</p>
+        </div>
+        <div class="step-form">
+          <div class="field">
+            <label>Business name</label>
+            <input type="text">
+          </div>
+          <div class="field">
+            <label>Brief business description (optional)</label>
+            <textarea rows="3" placeholder="e.g. We supply custom kits and training gear to youth and adult sports clubs across the region..."></textarea>
+          </div>
+          <div class="upload-zone">
+            <p>Upload your business logo</p>
+            <p class="hint">PNG, JPG or SVG · max 2 MB</p>
+            <button type="button">Choose file</button>
+          </div>
+          <div class="field">
+            <label>EIN / Tax ID</label>
+            <input type="text">
+          </div>
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Business type</label>
+            <div class="checkbox-grid-2col" id="vendorBizTypeCheckGroup">
+              <div class="checkbox-pill checked" data-value="merchandise"><span class="cbox"></span>Merchandise</div>
+              <div class="checkbox-pill" data-value="manufacturer"><span class="cbox"></span>Manufacturer</div>
+              <div class="checkbox-pill" data-value="media"><span class="cbox"></span>Media</div>
+              <div class="checkbox-pill" data-value="management"><span class="cbox"></span>Management services</div>
+              <div class="checkbox-pill" data-value="field"><span class="cbox"></span>Field/Facility</div>
+              <div class="checkbox-pill" data-value="concessions"><span class="cbox"></span>Concessions &amp; Food/Beverage</div>
+              <div class="checkbox-pill" data-value="photography"><span class="cbox"></span>Photography/Video</div>
+              <div class="checkbox-pill" data-value="officiating"><span class="cbox"></span>Umpire &amp; Officiating services</div>
+              <div class="checkbox-pill" data-value="insurance"><span class="cbox"></span>Insurance</div>
+              <div class="checkbox-pill" data-value="fundraising"><span class="cbox"></span>Fundraising</div>
+              <div class="checkbox-pill" data-value="retailer"><span class="cbox"></span>Equipment retailer</div>
+              <div class="checkbox-pill" data-value="travel"><span class="cbox"></span>Travel/Lodging</div>
+              <div class="checkbox-pill" data-value="other"><span class="cbox"></span>Other</div>
+            </div>
+          </div>
+          <div class="toggle-row2" id="vendorDirectoryToggleRow">
+            <div class="trow-text">
+              <p class="trow-title">Appear in the Clubbi vendor directory?</p>
+              <p class="trow-sub">Make your business visible to clubs, teams, and leagues searching for vendors on Clubbi.</p>
+            </div>
+            <div class="toggle2 on" id="vendorDirectoryToggle"><div class="knob"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s27')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s29')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 29 — Vendor Step 2: Services & coverage -->
+<div class="screen" id="s29">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your vendor account</h2></div>
+        <p class="progress-label">Step 2 of 3</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:66.6%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Services &amp; coverage</p>
+          <p class="step-sub">What do you offer and where do you operate?</p>
+        </div>
+        <div class="step-form">
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Services offered (select all that apply)</label>
+            <div class="checkbox-grid-2col" id="vendorServicesCheckGroup">
+              <div class="checkbox-pill checked" data-value="uniforms"><span class="cbox"></span>Custom uniforms</div>
+              <div class="checkbox-pill checked" data-value="equipment"><span class="cbox"></span>Practice equipment supply</div>
+              <div class="checkbox-pill" data-value="gameday"><span class="cbox"></span>Game day gear</div>
+              <div class="checkbox-pill checked" data-value="bulk"><span class="cbox"></span>Bulk order discounts</div>
+              <div class="checkbox-pill" data-value="delivery"><span class="cbox"></span>Online ordering / delivery</div>
+              <div class="checkbox-pill" data-value="fitting"><span class="cbox"></span>On-site fitting &amp; consultation</div>
+            </div>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Service coverage area</label>
+            <div class="choice-row choice-col" id="vendorCoverageChoiceRow">
+              <div class="choice-btn selected" data-value="local"><span class="choice-radio"></span>Local (single city / region)</div>
+              <div class="choice-btn" data-value="state"><span class="choice-radio"></span>State-wide</div>
+              <div class="choice-btn" data-value="national"><span class="choice-radio"></span>National</div>
+              <div class="choice-btn" data-value="online"><span class="choice-radio"></span>Online / ships anywhere</div>
+            </div>
+          </div>
+
+          <div class="field-row2">
+            <div class="field">
+              <label>Price range</label>
+              <div style="display:flex;align-items:center;gap:8px">
+                <input type="text" placeholder="$ Min">
+                <span style="font-size:13px;color:#9e9e9e;flex-shrink:0">to</span>
+                <input type="text" placeholder="$ Max">
+              </div>
+            </div>
+            <div class="field"><label>Min. order value</label><input type="text" placeholder="$ 0.00"></div>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Availability</label>
+            <div class="checkbox-grid-2col" id="vendorAvailabilityCheckGroup">
+              <div class="checkbox-pill checked" data-value="weekdays"><span class="cbox"></span>Weekdays</div>
+              <div class="checkbox-pill checked" data-value="weekends"><span class="cbox"></span>Weekends</div>
+              <div class="checkbox-pill" data-value="breaks"><span class="cbox"></span>School breaks / Summer</div>
+              <div class="checkbox-pill checked" data-value="yearround"><span class="cbox"></span>Year-round</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="wizard-footer">
+        <button class="btn-outline-dark" onclick="goTo('s28')">Back</button>
+        <button class="btn-dark-full" onclick="goTo('s30')">Continue →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 30 — Vendor Step 3: Staff Invite & review -->
+<div class="screen" id="s30">
+  <div class="wizard" style="display:flex">
+    <div class="wizard-left">
+      <div class="mock-sidebar" style="position:absolute;top:0;left:0;bottom:0">
+        <div class="mock-logo">Clubbi</div>
+        <div class="mock-nav-item active"><div class="mock-dot"></div>Dashboard</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Season Management</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Teams</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Players</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Stats</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Ticketing</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Accounting</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Website</div>
+        <div class="mock-nav-item"><div class="mock-dot"></div>Vendor Directory</div>
+      </div>
+      <div class="mock-body">
+        <div class="mock-topbar"></div>
+        <div class="mock-blocks-row"><div class="mock-block"></div><div class="mock-block"></div></div>
+        <div class="mock-blocks-big"></div>
+      </div>
+    </div>
+    <div class="wizard-panel">
+      <div>
+        <div class="wizard-title"><h2>Set up your vendor account</h2></div>
+        <p class="progress-label">Step 3 of 3</p>
+        <div class="progress-track"><div class="progress-fill2" style="width:100%"></div></div>
+      </div>
+      <div class="wizard-panel-inner">
+        <div class="step-heading">
+          <p class="step-title">Staff Invite &amp; review</p>
+          <p class="step-sub">Invite your team and confirm your details before going live on Clubbi.</p>
+        </div>
+        <div class="step-form">
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Would you like to build your vendor site on Clubbi?</label>
+            <div class="choice-row" id="vendorWebsiteChoiceRow">
+              <div class="choice-btn wide selected" data-value="yes"><span class="choice-radio"></span>Yes, build on Clubbi</div>
+              <div class="choice-btn wide" data-value="no"><span class="choice-radio"></span>No thanks</div>
+            </div>
+          </div>
+
+          <div class="field" id="vendorSubdomainField">
+            <label>Your subdomain prefix *</label>
+            <input type="text" placeholder="e.g. prosportskit">
+            <p class="field-hint">Your public site will be: <strong id="vendorSubdomainPreview">yourbusiness</strong>.clubbi.com</p>
+          </div>
+
+          <div>
+            <label style="font-size:13px;font-weight:500;color:#616161;display:block;margin-bottom:8px">Invite staff members</label>
+            <div class="staff-table">
+              <div class="staff-table-head"><span>Name</span><span>Email</span><span>Role</span><span style="flex:0 0 20px"></span></div>
+              <div id="vendorStaffRows">
+                <div class="staff-row">
+                  <input type="text" value="Sarah Johnson">
+                  <input type="text" value="sarah@dallaseagles.com">
+                  <select><option>Commissioner</option><option>President</option><option>Owner</option><option>League Director</option><option selected>Administrator</option><option>Coordinator</option><option>Accountant</option><option>Other</option></select>
+                  <button type="button" class="staff-remove" onclick="this.closest('.staff-row').remove()">✕</button>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="add-staff-btn" id="addVendorStaffBtn" style="margin-top:8px">+ Invite another staff member</button>
+          </div>
+        </div>
+      </div>
+      <button class="btn-dark-full" id="launchVendorBtn" style="flex:none;width:100%;height:45px">Launch Vendor Workspace</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let selected = null;
+  let selectedLabel = null;
+  const options = document.querySelectorAll('.org-option');
+  const continueBtn = document.getElementById('continueBtn');
+  const orgTag = document.getElementById('orgTag');
+  const readyText = document.getElementById('readyText');
+  const setupBtn = document.getElementById('setupBtn');
+
+  options.forEach(opt => {
+    opt.addEventListener('click', () => {
+      options.forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      selected = opt.dataset.value;
+      selectedLabel = opt.dataset.label;
+      continueBtn.disabled = false;
+      continueBtn.classList.add('enabled');
+    });
+  });
+
+  continueBtn.addEventListener('click', () => {
+    if (!selected) return;
+    orgTag.textContent = selectedLabel;
+    readyText.textContent = `Your Clubbi account has been created. Let's set up your ${selectedLabel} workspace with conferences, nested divisions, and full stats tracking.`;
+    setupBtn.textContent = `Set Up ${selectedLabel}`;
+    goTo('s2');
+  });
+
+  setupBtn.addEventListener('click', () => {
+    goTo('s4');
+  });
+
+  function goTo(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+
+  function togglePassword(btn) {
+    const input = btn.previousElementSibling;
+    input.type = input.type === 'password' ? 'text' : 'password';
+  }
+
+  // Role dropdown (Step 1) — show free-text input when "Other" is selected
+  const roleSelect = document.getElementById('roleSelect');
+  const otherRoleField = document.getElementById('otherRoleField');
+  roleSelect.addEventListener('change', () => {
+    otherRoleField.style.display = roleSelect.value === 'Other' ? 'flex' : 'none';
+  });
+
+  // Sport radio (Step 1)
+  document.querySelectorAll('#sportRadio .radio-pill2').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#sportRadio .radio-pill2').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+
+  // Conferences toggle + builder (Step 2)
+  const confToggle = document.getElementById('confToggle');
+  const confBuilder = document.getElementById('confBuilder');
+  const confList = document.getElementById('confList');
+  let confCount = 0;
+
+  confToggle.addEventListener('click', () => {
+    const isOn = confToggle.classList.toggle('on');
+    confBuilder.style.display = isOn ? 'flex' : 'none';
+    if (isOn && confList.children.length === 0) addConference();
+  });
+
+  function addConference() {
+    confCount++;
+    const box = document.createElement('div');
+    box.className = 'conf-box';
+    box.innerHTML = `
+      <div class="conf-name-row">
+        <input type="text" placeholder="Conference name">
+        <button type="button" class="conf-remove" onclick="this.closest('.conf-box').remove()">✕</button>
+      </div>
+      <div class="division-list">
+        <button type="button" class="add-division-btn" onclick="addDivision(this)">+ Add division</button>
+      </div>`;
+    confList.appendChild(box);
+  }
+
+  function addDivision(btn) {
+    const list = btn.parentElement;
+    const row = document.createElement('div');
+    row.className = 'division-row';
+    row.innerHTML = `
+      <input type="text" placeholder="Division name">
+      <button type="button" class="conf-remove" onclick="this.closest('.division-row').remove()">✕</button>`;
+    list.insertBefore(row, btn);
+  }
+
+  document.getElementById('addConferenceBtn').addEventListener('click', addConference);
+
+  // Add team (Step 3)
+  const teamRows = document.getElementById('teamRows');
+  document.getElementById('addTeamBtn').addEventListener('click', () => {
+    const nameInput = document.getElementById('newTeamName');
+    const confSelect = document.getElementById('newTeamConference');
+    const divSelect = document.getElementById('newTeamDivision');
+    const name = nameInput.value.trim() || 'New Team';
+    const row = document.createElement('div');
+    row.className = 'team-row';
+    row.innerHTML = `
+      <input type="text" value="${name}">
+      <select><option>${confSelect.value}</option></select>
+      <select><option>${divSelect.value}</option></select>
+      <button type="button" class="team-remove" onclick="this.closest('.team-row').remove()">✕</button>`;
+    teamRows.appendChild(row);
+    nameInput.value = '';
+  });
+
+  // Invite teams toggle + builder (Step 3)
+  const inviteToggle = document.getElementById('inviteToggle');
+  const inviteBuilder = document.getElementById('inviteBuilder');
+  const inviteList = document.getElementById('inviteList');
+
+  inviteToggle.addEventListener('click', () => {
+    const isOn = inviteToggle.classList.toggle('on');
+    inviteBuilder.style.display = isOn ? 'flex' : 'none';
+    if (isOn && inviteList.children.length === 0) addInvite();
+  });
+
+  function addInvite() {
+    const row = document.createElement('div');
+    row.className = 'invite-row';
+    row.innerHTML = `
+      <input type="email" placeholder="Team email">
+      <button type="button" class="invite-remove" onclick="this.closest('.invite-row').remove()">🗑</button>`;
+    inviteList.appendChild(row);
+  }
+
+  document.getElementById('addInviteBtn').addEventListener('click', addInvite);
+
+  // Generic toggle helper: wires a toggle to show/hide a fields block
+  function wireToggle(toggleId, fieldsId) {
+    const toggle = document.getElementById(toggleId);
+    const fields = document.getElementById(fieldsId);
+    toggle.addEventListener('click', () => {
+      const isOn = toggle.classList.toggle('on');
+      fields.style.display = isOn ? 'flex' : 'none';
+    });
+  }
+
+  // Step 4 — League operations toggles
+  wireToggle('ticketingToggle', 'ticketingFields');
+  wireToggle('vendorsToggle', 'vendorsFields');
+  wireToggle('franchiseToggle', 'franchiseFields');
+
+  // Step 4 — Franchise fee structure changes the rate field's label/placeholder
+  const franchiseStructure = document.getElementById('franchiseStructure');
+  const franchiseRateLabel = document.getElementById('franchiseRateLabel');
+  const franchiseRateInput = document.getElementById('franchiseRateInput');
+  const franchiseRateMap = {
+    'Annual flat fee': { label: 'Annual flat rate', placeholder: '$ 150.00' },
+    '% of revenue': { label: 'Revenue share (%)', placeholder: 'e.g. 5%' },
+    'Per-team royalty': { label: 'Royalty per team ($)', placeholder: 'e.g. 50.00' },
+    'Custom': { label: 'Custom rate', placeholder: 'Describe your custom rate' }
+  };
+  franchiseStructure.addEventListener('change', () => {
+    const cfg = franchiseRateMap[franchiseStructure.value];
+    if (!cfg) return;
+    franchiseRateLabel.textContent = cfg.label;
+    franchiseRateInput.placeholder = cfg.placeholder;
+    franchiseRateInput.value = '';
+  });
+
+  // Step 5 — Featured statistics pills (multi-select)
+  document.querySelectorAll('.pill-multi').forEach(pill => {
+    pill.addEventListener('click', () => pill.classList.toggle('on'));
+  });
+
+  // Step 5 — Seeding method radio
+  document.querySelectorAll('#seedingRadio .radio-choice').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#seedingRadio .radio-choice').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+
+  // Step 5 — Manage officials toggle
+  wireToggle('officialsToggle', 'officialsFields');
+
+  // Step 6 — Build site on Clubbi choice
+  const subdomainField = document.getElementById('subdomainField');
+  document.querySelectorAll('#siteChoiceRow .choice-btn').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#siteChoiceRow .choice-btn').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      subdomainField.style.display = opt.dataset.value === 'yes' ? 'flex' : 'none';
+    });
+  });
+
+  // Step 6 — Add staff member
+  document.getElementById('addStaffBtn').addEventListener('click', () => {
+    const row = document.createElement('div');
+    row.className = 'staff-row';
+    row.innerHTML = `
+      <input type="text" placeholder="Full name">
+      <input type="text" placeholder="Email address">
+      <select><option>Commissioner</option><option>President</option><option>Owner</option><option>League Director</option><option>Administrator</option><option>Coordinator</option><option>Accountant</option><option>Other</option></select>
+      <button type="button" class="staff-remove" onclick="this.closest('.staff-row').remove()">✕</button>`;
+    document.getElementById('staffRows').appendChild(row);
+  });
+
+  // Step 6 — Launch workspace (final step)
+  document.getElementById('launchBtn').addEventListener('click', () => {
+    alert('League workspace launched! 🎉');
+  });
+
+  // Route "Create account" continue button based on selected org type
+  function goToAccountReady() {
+    if (selected === 'club') {
+      goTo('s10');
+    } else if (selected === 'team') {
+      goTo('s15');
+    } else if (selected === 'tournament') {
+      goTo('s21');
+    } else if (selected === 'vendor') {
+      goTo('s27');
+    } else {
+      goTo('s3');
+    }
+  }
+
+  // ===== CLUB FLOW =====
+
+  document.getElementById('clubSetupBtn').addEventListener('click', () => {
+    goTo('s11');
+  });
+
+  // Step 1 — role dropdown "Other" reveal
+  const clubRoleSelect = document.getElementById('clubRoleSelect');
+  const clubOtherRoleField = document.getElementById('clubOtherRoleField');
+  clubRoleSelect.addEventListener('change', () => {
+    clubOtherRoleField.style.display = clubRoleSelect.value === 'Other' ? 'flex' : 'none';
+  });
+
+  // Step 1 — Sport radio
+  document.querySelectorAll('#clubSportRadio .radio-pill2').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#clubSportRadio .radio-pill2').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+
+  // Generic checkbox-pill toggle (used across Step 2 and Step 3)
+  document.querySelectorAll('.checkbox-pill').forEach(pill => {
+    pill.addEventListener('click', () => pill.classList.toggle('checked'));
+  });
+
+  // Step 3 — Fees choice reveals the fee configuration grey box
+  const feesGreyBox = document.getElementById('feesGreyBox');
+  document.querySelectorAll('#feesChoiceRow .choice-btn').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#feesChoiceRow .choice-btn').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      feesGreyBox.style.display = opt.dataset.value === 'yes' ? 'flex' : 'none';
+    });
+  });
+
+  // Step 3 — Internal games Yes/No choice
+  document.querySelectorAll('#internalGamesChoiceRow .choice-btn').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#internalGamesChoiceRow .choice-btn').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+    });
+  });
+
+  // Step 3 — Require vendors toggle
+  wireToggle('clubVendorsToggle', 'clubVendorsFields');
+
+  // Step 4 — Build site on Clubbi choice
+  const clubSubdomainField = document.getElementById('clubSubdomainField');
+  document.querySelectorAll('#clubSiteChoiceRow .choice-btn').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#clubSiteChoiceRow .choice-btn').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      clubSubdomainField.style.display = opt.dataset.value === 'yes' ? 'flex' : 'none';
+    });
+  });
+
+  // Step 4 — Add staff member
+  document.getElementById('addClubStaffBtn').addEventListener('click', () => {
+    const row = document.createElement('div');
+    row.className = 'staff-row';
+    row.innerHTML = `
+      <input type="text" placeholder="Full name">
+      <input type="text" placeholder="Email address">
+      <select><option>Commissioner</option><option>President</option><option>Owner</option><option>League Director</option><option>Administrator</option><option>Coordinator</option><option>Accountant</option><option>Other</option></select>
+      <button type="button" class="staff-remove" onclick="this.closest('.staff-row').remove()">✕</button>`;
+    document.getElementById('clubStaffRows').appendChild(row);
+  });
+
+  // Step 4 — Launch club workspace (final step)
+  document.getElementById('launchClubBtn').addEventListener('click', () => {
+    alert('Club workspace launched! 🎉');
+  });
+
+  // ===== TEAM FLOW =====
+
+  document.getElementById('teamSetupBtn').addEventListener('click', () => {
+    goTo('s16');
+  });
+
+  // Step 1 — role dropdown "Other" reveal
+  const teamRoleSelect = document.getElementById('teamRoleSelect');
+  const teamOtherRoleField = document.getElementById('teamOtherRoleField');
+  teamRoleSelect.addEventListener('change', () => {
+    teamOtherRoleField.style.display = teamRoleSelect.value === 'Other' ? 'flex' : 'none';
+  });
+
+  // Step 1 — single-select radio pill groups (Sport, Gender, Team Level)
+  function wireRadioGroup(groupId) {
+    document.querySelectorAll(`#${groupId} .radio-pill3`).forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll(`#${groupId} .radio-pill3`).forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+      });
+    });
+  }
+  wireRadioGroup('teamSportRadio');
+  wireRadioGroup('teamGenderRadio');
+  wireRadioGroup('teamLevelRadio');
+
+  // Step 3 — Are you part of a league or club? toggle
+  wireToggle('teamLeagueToggle', 'teamLeagueFields');
+
+  // Generic single-select choice-row wiring (Yes/No style rows without reveal)
+  function wireChoiceRow(rowId) {
+    document.querySelectorAll(`#${rowId} .choice-btn`).forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll(`#${rowId} .choice-btn`).forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+      });
+    });
+  }
+  wireChoiceRow('teamTicketsChoiceRow');
+  wireChoiceRow('teamMerchChoiceRow');
+  wireChoiceRow('teamConcessionsChoiceRow');
+
+  // Step 5 — Build site on Clubbi choice reveals subdomain field
+  const teamSubdomainField = document.getElementById('teamSubdomainField');
+  document.querySelectorAll('#teamWebsiteChoiceRow .choice-btn').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#teamWebsiteChoiceRow .choice-btn').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      teamSubdomainField.style.display = opt.dataset.value === 'yes' ? 'flex' : 'none';
+    });
+  });
+
+  // Step 3 — Typical practice days (multi-select toggle)
+  document.querySelectorAll('#teamPracticeDays .day-pill').forEach(pill => {
+    pill.addEventListener('click', () => pill.classList.toggle('selected'));
+  });
+
+  // Step 4 — Require vendors toggle
+  wireToggle('teamVendorsToggle', 'teamVendorsFields');
+
+  // Step 5 — Add staff member
+  document.getElementById('addTeamStaffBtn').addEventListener('click', () => {
+    const row = document.createElement('div');
+    row.className = 'staff-row';
+    row.innerHTML = `
+      <input type="text" placeholder="Full name">
+      <input type="text" placeholder="Email address">
+      <select><option>Commissioner</option><option>President</option><option>Owner</option><option>League Director</option><option>Administrator</option><option>Coordinator</option><option>Accountant</option><option>Other</option></select>
+      <button type="button" class="staff-remove" onclick="this.closest('.staff-row').remove()">✕</button>`;
+    document.getElementById('teamStaffRows').appendChild(row);
+  });
+
+  // Step 5 — Launch team workspace (final step)
+  document.getElementById('launchTeamBtn').addEventListener('click', () => {
+    alert('Team workspace launched! 🎉');
+  });
+
+  // ===== TOURNAMENT ORGANIZATION FLOW =====
+
+  document.getElementById('tournSetupBtn').addEventListener('click', () => {
+    goTo('s22');
+  });
+
+  // Step 1 — Sports hosted radio
+  wireRadioGroup('tournSportsRadio');
+
+  // Generic multi-select checkbox-pill groups (already wired globally via .checkbox-pill listener below)
+
+  // Step 2 — Competition format option cards
+  function wireOptionCardGroup(groupId) {
+    document.querySelectorAll(`#${groupId} .option-card`).forEach(opt => {
+      opt.addEventListener('click', () => {
+        document.querySelectorAll(`#${groupId} .option-card`).forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+      });
+    });
+  }
+  wireOptionCardGroup('tournFormatOptions');
+  wireOptionCardGroup('tournFeeOptions');
+
+  // Step 4 — Entry fee structure controls which fee input(s) are shown
+  const tournFixedFeeField = document.getElementById('tournFixedFeeField');
+  const tournTieredFeeBuilder = document.getElementById('tournTieredFeeBuilder');
+  const tournTierRows = document.getElementById('tournTierRows');
+  const tournAgeGroupOptions = ['Under 5 (U5)','Under 6 (U6)','Under 7 (U7)','Under 8 (U8)','Under 9 (U9)','Under 10 (U10)','Under 11 (U11)','Under 12 (U12)','Under 13 (U13)','Under 14 (U14)','Under 15 (U15)','Under 16 (U16)','Under 17 (U17)','Under 18 (U18)','Adult / Open age'];
+
+  function addTierRow(ageGroup, fee) {
+    const row = document.createElement('div');
+    row.className = 'tier-row';
+    const optionsHtml = tournAgeGroupOptions.map(ag => `<option${ag === ageGroup ? ' selected' : ''}>${ag}</option>`).join('');
+    row.innerHTML = `
+      <select>${optionsHtml}</select>
+      <input type="text" placeholder="$ 0.00" value="${fee || ''}">
+      <button type="button" class="tier-remove" onclick="this.closest('.tier-row').remove()">✕</button>`;
+    tournTierRows.appendChild(row);
+  }
+
+  document.getElementById('tournAddTierBtn').addEventListener('click', () => addTierRow());
+
+  document.querySelectorAll('#tournFeeOptions .option-card').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const value = opt.dataset.value;
+      tournFixedFeeField.style.display = value === 'fixed' ? 'flex' : 'none';
+      tournTieredFeeBuilder.style.display = value === 'tiered' ? 'flex' : 'none';
+      if (value === 'tiered' && tournTierRows.children.length === 0) {
+        addTierRow('Under 8 (U8)', '50.00');
+      }
+    });
+  });
+
+  // Step 4 — Team registration / tickets choice rows
+  wireChoiceRow('tournRegistrationChoiceRow');
+  wireChoiceRow('tournTicketsChoiceRow');
+
+  // Step 5 — Build site on Clubbi choice reveals subdomain field
+  const tournSubdomainField = document.getElementById('tournSubdomainField');
+  document.querySelectorAll('#tournWebsiteChoiceRow .choice-btn').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#tournWebsiteChoiceRow .choice-btn').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      tournSubdomainField.style.display = opt.dataset.value === 'yes' ? 'flex' : 'none';
+    });
+  });
+
+  // Step 5 — Add staff member
+  document.getElementById('addTournStaffBtn').addEventListener('click', () => {
+    const row = document.createElement('div');
+    row.className = 'staff-row';
+    row.innerHTML = `
+      <input type="text" placeholder="Full name">
+      <input type="text" placeholder="Email address">
+      <select><option>Commissioner</option><option>President</option><option>Owner</option><option>League Director</option><option>Administrator</option><option>Coordinator</option><option>Accountant</option><option>Other</option></select>
+      <button type="button" class="staff-remove" onclick="this.closest('.staff-row').remove()">✕</button>`;
+    document.getElementById('tournStaffRows').appendChild(row);
+  });
+
+  // Step 5 — Launch organizer workspace (final step)
+  document.getElementById('launchTournBtn').addEventListener('click', () => {
+    alert('Organizer workspace launched! 🎉');
+  });
+
+  // ===== VENDOR FLOW =====
+
+  document.getElementById('vendorSetupBtn').addEventListener('click', () => {
+    goTo('s28');
+  });
+
+  // Step 1 — Appear in vendor directory toggle (no reveal fields, just a state toggle)
+  document.getElementById('vendorDirectoryToggle').addEventListener('click', function () {
+    this.classList.toggle('on');
+  });
+
+  // Step 2 — Service coverage area (single-select stacked choice)
+  wireChoiceRow('vendorCoverageChoiceRow');
+
+  // Step 3 — Build site on Clubbi choice reveals subdomain field
+  const vendorSubdomainField = document.getElementById('vendorSubdomainField');
+  document.querySelectorAll('#vendorWebsiteChoiceRow .choice-btn').forEach(opt => {
+    opt.addEventListener('click', () => {
+      document.querySelectorAll('#vendorWebsiteChoiceRow .choice-btn').forEach(o => o.classList.remove('selected'));
+      opt.classList.add('selected');
+      vendorSubdomainField.style.display = opt.dataset.value === 'yes' ? 'flex' : 'none';
+    });
+  });
+
+  // Step 3 — Add staff member
+  document.getElementById('addVendorStaffBtn').addEventListener('click', () => {
+    const row = document.createElement('div');
+    row.className = 'staff-row';
+    row.innerHTML = `
+      <input type="text" placeholder="Full name">
+      <input type="text" placeholder="Email address">
+      <select><option>Commissioner</option><option>President</option><option>Owner</option><option>League Director</option><option>Administrator</option><option>Coordinator</option><option>Accountant</option><option>Other</option></select>
+      <button type="button" class="staff-remove" onclick="this.closest('.staff-row').remove()">✕</button>`;
+    document.getElementById('vendorStaffRows').appendChild(row);
+  });
+
+  // Step 3 — Launch vendor workspace (final step)
+  document.getElementById('launchVendorBtn').addEventListener('click', () => {
+    alert('Vendor workspace launched! 🎉');
+  });
+</script>
+
+</body>
+</html>
